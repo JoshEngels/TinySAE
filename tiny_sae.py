@@ -154,8 +154,8 @@ def train_sae(
         batch = []
         for step, tokens in enumerate(bar):
 
+            batch.append(torch.tensor(tokens["input_ids"]))
             if len(batch) < train_cfg.model_batch_size:
-                batch.append(torch.tensor(tokens["input_ids"]))
                 continue
 
             batch = torch.stack(batch).to(model.device)
